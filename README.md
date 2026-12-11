@@ -6,14 +6,14 @@ A React fashion storefront that pairs Gaabho’s campaign films with a shoppable
 
 ## Quick start
 
-Clone or download the repository, then open [index.html](index.html) in a browser. It launches the included [production build](dist/index.html). Keep the `dist` folder beside the launcher so the videos, fonts and photos load.
-
-To preview the included build over HTTP, run these commands in the project root and open the URL printed by Vite.
+Use Node.js 22.12 or later and npm. From the project root, install the locked dependencies and start the development server.
 
 ```sh
 npm ci
-npm run preview
+npm run dev
 ```
+
+Open the local URL printed by Vite.
 
 ## Explore the collection
 
@@ -24,34 +24,9 @@ npm run preview
 
 The wishlist and bag are stored in the current browser. Prices and availability come from a [catalog snapshot](src/products.json). Checkout passes the selected Shopify variant IDs and quantities to [Gaabho](https://gaabho.com/), where the store confirms current stock and pricing.
 
-## Develop locally
+## Build and deploy
 
-Use Node.js 22.12 or later and npm. The project uses React 19, Vite, GSAP ScrollTrigger, Lenis, Three.js and Lucide React.
-
-**Before running the development server or rebuilding**, replace the root `index.html` in your development copy with the Vite entry point below. The checked-in launcher redirects to `dist/index.html`. Building that launcher directly would copy its redirect into the production output and break the preview.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#290713" />
-    <title>Gaabho — The New Collection</title>
-  </head>
-  <body style="margin: 0; background: #250810">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
-```
-
-Install the locked dependencies and start Vite.
-
-```sh
-npm ci
-npm run dev
-```
+React 19 and Vite power the storefront. GSAP ScrollTrigger, Lenis and Three.js drive the motion and gallery. Icons come from Lucide React.
 
 To build and preview a production version, run these commands.
 
@@ -60,7 +35,9 @@ npm run build
 npm run preview
 ```
 
-For static hosting, publish the contents of `dist/`. The build uses relative asset paths so it can run under a GitHub Pages project URL.
+On Vercel, use the **Vite** preset, the repository root, `npm run build` and the `dist` output directory. Vercel installs dependencies from the package files. Keep `node_modules/` and `dist/` out of Git so each deployment builds from source.
+
+For a local preview without a server, open `dist/index.html` after building.
 
 ## Project guide
 
